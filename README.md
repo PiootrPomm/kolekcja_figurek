@@ -10,6 +10,7 @@ Jest to repozytorium z projektem menadżera kolekcji figurek do gry bitewnej Mid
 | `.gitignore` | Claude | Doradztwo: podpowiedź, jakie wpisy są potrzebne dla Pythona i VS Code (`__pycache__/`, `*.pyc`, `.venv/`, `.vscode/`, `.pytest_cache/`). Plik napisany samodzielnie. Sprawdzono, że `git status` nie pokazuje tych plików. |
 | `kolekcja/__init__.py` | Claude | Doradztwo: wyjaśnienie, czym jest pakiet i po co jest ten plik, oraz podpowiedź struktury katalogów. Plik utworzony samodzielnie (pusty). |
 | `requirements.txt` | Claude | Doradztwo: wyjaśnienie różnicy między samym `pytest` a pełnym `pip freeze`. Decyzję podjąłem i plik utworzyłem samodzielnie. Sprawdzono przez `pip install -r requirements.txt`. |
-| `kolekcja/figurka.py`, klasa `Figurka` | Claude | Doradztwo: wyjaśnienie budowy klasy i konstruktora na abstrakcyjnym przykładzie z książką oraz uwagi do mojego kodu (nazwa klasy, konwencja `_`, wartości domyślne). Kod napisany samodzielnie. |
-| `tests/test_figurka.py` | Claude | Doradztwo: wyjaśnienie budowy testu pytest na przykładzie z książką oraz uwaga o spójności nazw atrybutów. Test napisany samodzielnie. Sprawdzono przez `python -m pytest`. |
+| `kolekcja/figurka.py`, klasa `Figurka` | Claude | Doradztwo: wyjaśnienie budowy klasy i konstruktora na abstrakcyjnym przykładzie. Kod napisany samodzielnie. |
+| `tests/test_figurka.py` | Claude | Doradztwo: wyjaśnienie budowy testu pytest na przykładzie. Test napisany samodzielnie. Sprawdzono przez `python -m pytest`. |
+| `.github/workflows/testy.yml` | Claude | Szkielet workflow wygenerowany przez Claude i użyty bez zmian (wyzwalacz push do `main`, Python 3.13, instalacja z `requirements.txt`, `python -m pytest`). Zweryfikowano: pipeline w zakładce Actions przeszedł na zielono. |
 | `README.md`, ten rejestr | Claude | Doradztwo: wyjaśnienie formatu rejestru; treść tabeli przygotowana z pomocą Claude i sprawdzona przeze mnie. |
