@@ -9,3 +9,6 @@ class ZlaNazwaFrakcji(BladFigurki):
 
 class NiemozliwyStatus(BladFigurki):
     pass
+
+class NieznanyStatus(BladFigurki):
+    pass
