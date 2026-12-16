@@ -1,0 +1,68 @@
+from kolekcja.figurka import Figurka
+from kolekcja.frakcje import Frakcja
+from kolekcja.statusy import Status
+from kolekcja.wyjatki import BladFigurki, NieznanyStatus
+
+def wczytaj_liczbe():
+    liczba = input("Podaj liczbę figurek o konkretnym statusie: ")
+    return int(liczba)
+
+def wczytaj_frakcje():
+    print("Dostępne frakcje: \n Rohan, Gondor, Rivendell  \n Isengard, Mordor, Harad \n")
+    wpis = input("Podaj jedną lub dwie frakcje do której należy figurka. Frakcje oddziel przecinkiem: ")
+    czesci = wpis.split(",") 
+
+    kawalki = []
+    for element in czesci:
+        czyszczenie_napisu = element.strip()
+        if czyszczenie_napisu != "":
+            kawalki.append(czyszczenie_napisu)
+
+    frakcje = []
+    for nazwa in kawalki:
+        obiekt_frakcji = Frakcja.z_tekstu(nazwa)
+        frakcje.append(obiekt_frakcji)
+    return frakcje
+
+def wczytaj_status():
+    for i, s in enumerate(Status, 1):
+        print(i, s.value)
+    numer = int(input("Wybierz numer: "))
+    if numer > 1 and numer <= len(Status):
+        return list(Status)[numer - 1]
+    return NieznanyStatus
+
+def dodaj_jednostke(jednostki):
+    nazwa = input("Podaj nazwę jednostki: ")
+    if nazwa in jednostki:
+        print("ta jednostka już istnieje")
+        return
+    frakcje = wczytaj_frakcje()
+
+    jednostki[nazwa] = Figurka(nazwa, frakcje)
+
+def wybierz_jednostke(jednostki):
+    rodzaj = input("Podaj nazwę jednostki: ")
+    figurka = jednostki.get(rodzaj)
+    if figurka is None:
+        print("Nie dodałeś takiej jednostki")
+        return 
+    return figurka
+
+def dodaj_sztuki(jednostki):
+    figurka = wybierz_jednostke(jednostki)
+    if figurka is None:
+        return
+    status = wczytaj_status()
+    liczba = wczytaj_liczbe()
+    figurka.statusy.dodaj(status, liczba)
+
+        
+
+
+def main():
+    f = []
+    f = wczytaj_status()
+    print(f)
+
+main()
