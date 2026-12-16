@@ -8,7 +8,9 @@ def wczytaj_liczbe():
     return int(liczba)
 
 def wczytaj_frakcje():
-    print("Dostępne frakcje: \n Rohan, Gondor, Rivendell  \n Isengard, Mordor, Harad \n")
+    print("Dostępne frakcje: \n")
+    for g in Frakcja:
+        print("-", g.value)
     wpis = input("Podaj jedną lub dwie frakcje do której należy figurka. Frakcje oddziel przecinkiem: ")
     czesci = wpis.split(",") 
 
@@ -28,9 +30,9 @@ def wczytaj_status():
     for i, s in enumerate(Status, 1):
         print(i, s.value)
     numer = int(input("Wybierz numer: "))
-    if numer > 1 and numer <= len(Status):
+    if numer > 0 and numer <= len(Status):
         return list(Status)[numer - 1]
-    return NieznanyStatus
+    raise NieznanyStatus("Nie ma takiego statusu: ")
 
 def dodaj_jednostke(jednostki):
     nazwa = input("Podaj nazwę jednostki: ")
@@ -40,6 +42,7 @@ def dodaj_jednostke(jednostki):
     frakcje = wczytaj_frakcje()
 
     jednostki[nazwa] = Figurka(nazwa, frakcje)
+    print("Dodano ", nazwa, "\n")
 
 def wybierz_jednostke(jednostki):
     rodzaj = input("Podaj nazwę jednostki: ")
@@ -56,7 +59,7 @@ def dodaj_sztuki(jednostki):
     status = wczytaj_status()
     liczba = wczytaj_liczbe()
     figurka.statusy.dodaj(status, liczba)
-
+    print("Dodano ", liczba, " ", figurka.nazwa, "\n")
 def usun_sztuki(jednostki):
     figurka = wybierz_jednostke(jednostki)
     if figurka is None:
@@ -89,8 +92,8 @@ def main():
         print("4. Usuń liczbę figurek")
         print("5. Wyjście")
         
-        wybor = int(input("Wybierz opcję: "))
         try: 
+            wybor = int(input("Wybierz opcję: "))
             if wybor == 1:
                 dodaj_jednostke(jednostki)
             elif wybor == 2:
