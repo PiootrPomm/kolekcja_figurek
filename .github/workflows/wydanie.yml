@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Zbuduj paczkę zip
-        run: zip -r kolekcja_figurek-${{ github.ref_name }}.zip requirements.txt kolekcja README.md
+        run: zip -r kolekcja_figurek-${{ github.ref_name }}.zip requirements.txt kolekcja README.md main.py
       - uses: softprops/action-gh-release@v2
         with:
           files: kolekcja_figurek-${{ github.ref_name }}.zip
