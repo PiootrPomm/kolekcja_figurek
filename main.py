@@ -70,16 +70,41 @@ def pokaz_jednostke(jednostki):
     if figurka is None:
         return
     print(figurka.nazwa)
+    print("Frakcje: ")
     for f in figurka.frakcje:
         print(f.value)
+    print("Liczba jednostek o danym statusie: \n")
     for status in Status:
         print(status.value + ":", figurka.statusy.ile(status))
-    print("Łącznie: ", figurka.statusy.lacznie())        
+    print("Łącznie: ", figurka.statusy.lacznie())  
+    print("\n")      
 
 
 def main():
-    f = []
-    f = wczytaj_status()
-    print(f)
+    jednostki = {}
+    while True:
+        print("1. Dodaj figurkę")
+        print("2. Pokaż figurkę")
+        print("3. Dodaj liczbę figurek")
+        print("4. Usuń liczbę figurek")
+        print("5. Wyjście")
+        
+        wybor = int(input("Wybierz opcję: "))
+        try: 
+            if wybor == 1:
+                dodaj_jednostke(jednostki)
+            elif wybor == 2:
+                pokaz_jednostke(jednostki)
+            elif wybor == 3:
+                dodaj_sztuki(jednostki)
+            elif wybor == 4:
+                usun_sztuki(jednostki)
+            elif wybor == 5:
+                break
+            else:
+                print("Nie ma takiej opcji.")
+        except (BladFigurki, ValueError) as e:
+            print(e)
 
-main()
+if __name__ == "__main__":
+    main()

@@ -3,8 +3,8 @@ from kolekcja.wyjatki import NiemozliwyStatus, NieznanyStatus
 
 class Status(Enum):
     NIEGOTOWA = "Niegotowa"
-    ZLOZONA = "Zlozona"
-    PODKLADOWANA = "Podkladowana"
+    ZLOZONA = "Złożona"
+    PODKLADOWANA = "Podkładowana"
     POMALOWANA = "Pomalowana"
 
     @classmethod
