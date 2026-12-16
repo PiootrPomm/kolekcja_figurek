@@ -57,7 +57,24 @@ def dodaj_sztuki(jednostki):
     liczba = wczytaj_liczbe()
     figurka.statusy.dodaj(status, liczba)
 
-        
+def usun_sztuki(jednostki):
+    figurka = wybierz_jednostke(jednostki)
+    if figurka is None:
+        return
+    status = wczytaj_status()
+    liczba = wczytaj_liczbe()
+    figurka.statusy.usun(status, liczba)
+
+def pokaz_jednostke(jednostki):
+    figurka = wybierz_jednostke(jednostki)
+    if figurka is None:
+        return
+    print(figurka.nazwa)
+    for f in figurka.frakcje:
+        print(f.value)
+    for status in Status:
+        print(status.value + ":", figurka.statusy.ile(status))
+    print("Łącznie: ", figurka.statusy.lacznie())        
 
 
 def main():
